@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -102,11 +103,11 @@
   .search-box {
     width: 100%;
     padding: 14px 20px 14px 50px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
     font-size: 12px;
     font-family: 'Google Sans', sans-serif;
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.0);
     backdrop-filter: blur(10px);
     color: var(--text-dark);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
@@ -114,7 +115,7 @@
   }
 
   .search-box:focus {
-    background-color: rgba(255, 255, 255, 0.98);
+    background-color: rgba(255, 255, 255, 0.1);
     box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
     outline: none;
     border-color: var(--ocean-blue);
@@ -266,16 +267,18 @@
   }
 
   /* === RADIO PLAYER SECTION - DIPERKECIL DAN DI TENGAH === */
-  .radio-player-section {
-    background: linear-gradient(135deg, var(--ocean-blue-light), white);
-    padding: 12px 16px;
-    margin: 16px auto 20px;
-    border-radius: 50px;
-    box-shadow: var(--card-shadow);
-    border: 1px solid rgba(14, 165, 233, 0.2);
-    max-width: 700px;
-    width: fit-content;
-  }
+.radio-player-section {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+  padding: 12px 16px;
+  margin: 16px auto 20px;
+  border-radius: 50px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  max-width: 700px;
+  width: fit-content;
+  color: #1a2a3a;
+}
 
   .radio-player-container {
     display: flex;
@@ -466,10 +469,10 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    background: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.2);
     padding: 4px 12px;
     border-radius: 40px;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(4px);
     border: 1px solid rgba(14,165,233,0.2);
     white-space: nowrap;
   }
@@ -481,12 +484,15 @@
 
   .station-name {
     font-weight: 600;
-    color: var(--deep-blue);
+    color:  #0c4a6e;
     max-width: 150px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     font-size: 0.8rem;
+    color: #0c4a6e;
+    font-weight: 700;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
   }
 
   /* === GRID MENU CARD === */
@@ -497,27 +503,32 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .card {
-    background: var(--card-bg);
-    padding: 16px 12px;
-    text-align: center;
-    border-radius: var(--card-radius);
-    box-shadow: var(--card-shadow);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-  }
+.card {
+  background: rgba(255, 255, 255, 0.0);
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(10px);
+}
 
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--card-shadow-hover);
-  }
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-hover);
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
 
   .icon-wrap {
     width: 60px;
@@ -570,7 +581,7 @@
 
   .card p {
     margin: 0;
-    color: var(--text-medium);
+    color:  white !important;
     font-size: 0.72rem;
     line-height: 1.2;
     font-weight: 500;
@@ -699,12 +710,13 @@
 
   .page-footer {
     font-size: 0.85rem;
-    color: var(--text-light);
+     color: #f1f5f9;
     text-align: center;
     padding: 16px 0;
     font-weight: 500;
     border-top: 1px solid #e2e8f0;
     margin: 10px 16px 0;
+    backdrop-filter: blur(8px);
   }
 
   /* === RESPONSIVE DESIGN === */
@@ -978,6 +990,22 @@
       justify-content: center;
     }
   }
+html, body { 
+  background: url('https://drive.google.com/thumbnail?id=1xuVNX_9JvBnQ4Lr2o_dCD-IwPKO61hEC&sz=w1000') no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -1091,6 +1119,15 @@
         <h3>Forms</h3>
         <p>Lampiran segala Form</p>
       </a>
+      <a class="card" href="https://sites.google.com/view/pit-service-air/pkh">
+        <div class="icon-wrap">PKH</i></div>
+        <h3>PKH&HO</h3>
+        <p>Perintah Kerja Harian dan Handover</p>
+      </a>
+
+
+
+
       <a class="card" href="https://sites.google.com/view/pit-service-air/reservation">
         <div class="icon-wrap"><i class="fa-solid fa-cart-shopping"></i></div>
         <h3>Reservation</h3>
@@ -1129,7 +1166,7 @@
       <a class="card" href="https://sites.google.com/view/pit-service-air/inspeksi">
         <div class="icon-wrap"><i class="fa-solid fa-clipboard-list"></i></div>
         <h3>Inspeksi</h3>
-        <p>Form & Laporan</p>
+        <p>Inspeksi Kondisi Kolam</p>
       </a>
       <a class="card" href="https://drive.google.com/drive/folders/1QisyStEwCOgmQbExRdGsZUiIBxeGANZ_">
         <div class="icon-wrap"><i class="fa-solid fa-book-open"></i></div>
